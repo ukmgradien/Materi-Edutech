@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Sederhana</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input,
+        select {
+            display: block;
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 30%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Kalkulator Sederhana</h1>
+
+    <label for="angka1">Angka 1</label>
+    <input
+        type="number"
+        id="angka1"
+        placeholder="0">
+
+    <label for="angka2">Angka 2</label>
+    <input
+        type="number"
+        id="angka2"
+        placeholder="0">
+
+    <label for="operasi">Jenis Operasi</label>
+    <select id="operasi" onchange="proses()">
+        <option value="">-- Silakan Pilih Operasi --</option>
+        <option value="+">Penjumlahan</option>
+        <option value="-">Pengurangan</option>
+        <option value="*">Perkalian</option>
+        <option value="/">Pembagian</option>
+        <option value="%">Modulus</option>
+        <option value="**">Pangkat</option>
+    </select>
+
+    <label for="hasil">Output</label>
+    <input
+        type="text"
+        id="hasil"
+        value="0"
+        readonly>
+
+    <script>
+        function proses() {
+
+            const angka1 =
+                parseFloat(document.getElementById("angka1").value) || 0;
+
+            const angka2 =
+                parseFloat(document.getElementById("angka2").value) || 0;
+
+            const operasi =
+                document.getElementById("operasi").value;
+
+            let hasil;
+
+            if (operasi === "+") {
+
+                hasil = angka1 + angka2;
+
+            } else if (operasi === "-") {
+
+                hasil = angka1 - angka2;
+
+            } else if (operasi === "*") {
+
+                hasil = angka1 * angka2;
+
+            } else if (operasi === "/") {
+
+                hasil = angka2 === 0
+                    ? "Error: Tidak bisa dibagi 0"
+                    : angka1 / angka2;
+
+            } else if (operasi === "%") {
+
+                hasil = angka1 % angka2;
+
+            } else if (operasi === "**") {
+
+                hasil = angka1 ** angka2;
+
+            } else {
+
+                hasil = 0;
+            }
+
+            document.getElementById("hasil").value = hasil;
+        }
+    </script>
+
+</body>
+
+</html>
